@@ -51,18 +51,9 @@ export default function App() {
   const orderedMoves = isAscending ? moves : [...moves].reverse();
 
   return <main className="app-shell">
-    <header className="topbar">
-      <a className="brand" href="./" aria-label="Tic Tac Toe home">TIC<span>·</span>TAC<span>·</span>TOE</a>
-      <span className="topbar-note">THE CLASSIC, REPLAYED</span>
-    </header>
-    <section className="intro">
-      <p className="eyebrow">A LITTLE FRIENDLY COMPETITION</p>
-      <h1>Three in a row.<br /><em>One winner.</em></h1>
-      <p className="intro-copy">Take turns, make your move, and try to own the grid.</p>
-    </section>
     <section className="game-layout" aria-label="Game area">
       <div className="game-panel">
-        <div className="panel-topline"><span>THE BOARD</span><span>ROUND 01</span></div>
+        <div className="panel-topline"><span>TIC · TAC · TOE</span><span>ROUND 01</span></div>
         <div className={"status-card" + (winner ? " status-winner" : "") + (isDraw ? " status-draw" : "")} aria-live="polite">
           <span className="turn-symbol">{winner || (isDraw ? "＝" : xIsNext ? "X" : "O")}</span>
           <div><p className="status-label">{gameOver ? "ROUND COMPLETE" : "CURRENT TURN"}</p><h2>{status}</h2></div>
@@ -75,14 +66,13 @@ export default function App() {
         <p className="game-hint">A winning line lights up when the round is over.</p>
       </div>
       <aside className="history-panel">
-        <div className="history-heading"><div><p className="eyebrow">YOUR PLAY-BY-PLAY</p><h2>Move history</h2></div><span className="move-count">{currentMove}/9</span></div>
+        <div className="history-heading"><div><p className="eyebrow">PLAY-BY-PLAY</p><h2>Move history</h2></div><span className="move-count">{currentMove}/9</span></div>
         <button className="sort-button" type="button" onClick={() => setIsAscending(value => !value)}>{isAscending ? "Oldest first ↑" : "Newest first ↓"}</button>
         <ol className="move-list">
-          {orderedMoves.map(({ move, label }) => <li key={move}><button type="button" className={"move-item" + (move === currentMove ? " move-current" : "")} onClick={() => setCurrentMove(move)} aria-current={move === currentMove ? "step" : undefined}><span className="move-index">{String(move).padStart(2, "0")}</span><span>{label}</span>{move === currentMove && <span className="move-here">YOU ARE HERE</span>}</button></li>)}
+          {orderedMoves.map(({ move, label }) => <li key={move}><button type="button" className={"move-item" + (move === currentMove ? " move-current" : "")} onClick={() => setCurrentMove(move)} aria-current={move === currentMove ? "step" : undefined}><span className="move-index">{String(move).padStart(2, "0")}</span><span>{label}</span>{move === currentMove && <span className="move-here">CURRENT</span>}</button></li>)}
         </ol>
-        <div className="rules-note"><span className="rules-icon">i</span><p><strong>Quick rule</strong>Get three of your marks in a straight line — horizontal, vertical or diagonal — to win.</p></div>
+        <div className="rules-note"><span className="rules-icon">i</span><p><strong>Quick rule</strong>Get three marks in a straight line — horizontal, vertical or diagonal — to win.</p></div>
       </aside>
     </section>
-    <footer className="footer"><span>TIC·TAC·TOE</span><span>MADE FOR YOUR NEXT REMATCH</span></footer>
   </main>;
 }
