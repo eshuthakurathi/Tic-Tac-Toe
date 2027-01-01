@@ -1,15 +1,19 @@
 # Tic Tac Toe
 
-A responsive, two-player Tic Tac Toe game built with React and Vite. Play locally, review previous moves, jump back to an earlier board state, or start a new round.
+A clean, responsive two-player Tic Tac Toe game built with React and Vite. The interface keeps the focus on the board and move history, with a compact layout designed to fit comfortably on screen.
 
 ## Features
-- Two-player local gameplay (X and O)
-- Winner detection across rows, columns and diagonals
-- Draw detection and highlighted winning combination
-- Move history with jump-to-move support
-- Toggle move history order
-- Undo the most recent move and start a new game
-- Responsive layout and keyboard-accessible controls
+
+- Local two-player gameplay for X and O
+- Win detection across all rows, columns and diagonals
+- Draw detection
+- Highlighted winning combination
+- Move history with the ability to revisit any previous move
+- Switch between oldest-first and newest-first history
+- Undo the previous move
+- Start a new game at any time
+- Responsive layout for desktop and mobile screens
+- Accessible button labels and visible keyboard focus states
 
 ## Getting started
 
@@ -22,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL printed by Vite in your browser.
 
 ## Available scripts
 
@@ -33,9 +37,15 @@ Open the local URL printed by Vite.
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
 
-## Rules
+## How to play
 
-Players take turns placing their mark in an empty cell. The first player to make a continuous line of three marks horizontally, vertically, or diagonally wins. If all nine cells are filled without a winner, the round is a draw.
+1. Player X makes the first move by selecting an empty square.
+2. Player O takes the next turn.
+3. Players continue alternating turns.
+4. The first player to place three marks in a horizontal, vertical, or diagonal line wins.
+5. If all nine squares are filled without a winner, the game ends in a draw.
+
+Use **Undo move** to return to the previous move, select an item in **Move history** to revisit a board state, or choose **New game** to reset the round.
 
 ## Project structure
 
@@ -52,4 +62,10 @@ Tic-Tac-Toe/
 ```
 
 ## Tech stack
-React 19, Vite 7, JavaScript and CSS. No backend or account is required.
+
+- React 19
+- Vite 7
+- JavaScript
+- CSS
+
+This is a frontend-only project. No backend, database, or account is required.
